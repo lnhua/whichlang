@@ -1,0 +1,74 @@
+cabal-version: 1.24
+
+-- This file has been generated from package.yaml by hpack version 0.37.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           whichlang
+version:        0.1.0
+description:    Language detection library
+author:         Linhua
+maintainer:     i@linhua.net
+copyright:      2025 Linhua
+license:        MIT
+license-file:   LICENSE
+build-type:     Custom
+
+custom-setup
+  setup-depends:
+      Cabal
+    , base
+    , directory
+
+library
+  exposed-modules:
+      WhichLang
+      WhichlangFFI
+  other-modules:
+      Paths_whichlang
+  hs-source-dirs:
+      src
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -O2
+  extra-libraries:
+      whichlang
+  build-depends:
+      base
+    , text >=2.1.2
+  default-language: Haskell2010
+
+test-suite whichlang-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_whichlang
+  hs-source-dirs:
+      test
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -O2
+  build-depends:
+      base
+    , tasty
+    , tasty-hunit
+    , text
+    , whichlang
+  default-language: Haskell2010
+
+benchmark bench
+  type: exitcode-stdio-1.0
+  main-is: bench.hs
+  other-modules:
+      Paths_whichlang
+  hs-source-dirs:
+      benches
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -O2
+  build-depends:
+      base
+    , tasty-bench
+    , text
+    , whichlang
+  default-language: Haskell2010

@@ -1,0 +1,54 @@
+name: whichlang
+version: 0.1.0
+description: Language detection library
+license: MIT
+author: Linhua
+maintainer: i@linhua.net
+copyright: 2025 Linhua
+
+# Build configuration
+build-type: Custom
+custom-setup:
+  dependencies:
+    - base
+    - Cabal
+    - directory
+
+default-extensions:
+  - OverloadedStrings
+
+ghc-options: -Wall -O2
+
+dependencies:
+  - base
+  - text >= 2.1.2
+
+# Library
+library:
+  source-dirs: src
+  exposed-modules:
+    - WhichLang
+    - WhichlangFFI
+  extra-libraries:
+    - whichlang
+
+# Executable
+tests:
+  whichlang-test:
+    main: Spec.hs
+    source-dirs: test
+    dependencies:
+      - whichlang
+      - text
+      - tasty
+      - tasty-hunit
+
+# Benchmarks
+benchmarks:
+  bench:
+    main: bench.hs
+    source-dirs: benches
+    dependencies:
+      - whichlang
+      - tasty-bench
+      - text

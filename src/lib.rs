@@ -271,3 +271,10 @@ mod tests {
         assert_eq!(detect_language("Olá feliz contribuinte"), Lang::Por);
     }
 }
+
+use hs_bindgen::*;
+
+#[hs_bindgen]
+fn which_language(text: &str) -> String {
+    detect_language(text).three_letter_code().to_string()
+}
